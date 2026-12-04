@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Форми</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+    form { border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin-bottom: 25px; }
+    label { display: block; margin-top: 10px; }
+    input[type=text], input[type=email], input[type=number], select { width: 100%; padding: 6px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 8px 20px; cursor: pointer; }
+    .result { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Форми</h1>
+
+  <h2>1. Реєстрація (різні елементи форми)</h2>
+  <form id="regForm">
+    <label>Ім'я: <input type="text" id="name"></label>
+    <label>Email: <input type="email" id="email"></label>
+
+    <label>Стать:</label>
+    <label><input type="radio" name="gender" value="чоловіча"> Чоловіча</label>
+    <label><input type="radio" name="gender" value="жіноча"> Жіноча</label>
+
+    <label>Країна:
+      <select id="country">
+        <option value="Україна">Україна</option>
+        <option value="Польща">Польща</option>
+        <option value="Німеччина">Німеччина</option>
+      </select>
+    </label>
+
+    <label><input type="checkbox" id="agree"> Погоджуюсь з умовами</label>
+
+    <button type="button" onclick="checkForm()">Зареєструватися</button>
+    <button type="reset">Очистити</button>
+    <p class="result" id="regResult"></p>
+  </form>
+
+  <h2>2. Калькулятор (JavaScript)</h2>
+  <form>
+    <label>Число 1: <input type="number" id="a"></label>
+    <label>Число 2: <input type="number" id="b"></label>
+    <label>Дія:
+      <select id="op">
+        <option value="+">+</option>
+        <option value="-">−</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
+      </select>
+    </label>
+    <button type="button" onclick="calculate()">Порахувати</button>
+    <p class="result" id="calcResult"></p>
+  </form>
+
+  <script>
+    function checkForm() {
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+      var country = document.getElementById("country").value;
+      var agree = document.getElementById("agree").checked;
+      var gender = document.querySelector('input[name="gender"]:checked');
+      var out = document.getElementById("regResult");
+
+      if (name === "" || email === "" || !gender) {
+        out.textContent = "Заповніть усі поля!";
+      } else if (!agree) {
+        out.textContent = "Потрібно погодитись з умовами.";
+      } else {
+        out.textContent = "Дякуємо, " + name + " (" + gender.value + ", " + country + ")! Реєстрація успішна.";
+      }
+    }
+
+    function calculate() {
+      var a = parseFloat(document.getElementById("a").value);
+      var b = parseFloat(document.getElementById("b").value);
+      var op = document.getElementById("op").value;
+      var out = document.getElementById("calcResult");
+      var r;
+
+      if (isNaN(a) || isNaN(b)) { out.textContent = "Введіть обидва числа!"; return; }
+      if (op === "+") r = a + b;
+      if (op === "-") r = a - b;
+      if (op === "*") r = a * b;
+      if (op === "/") {
+        if (b === 0) { out.textContent = "На нуль ділити не можна!"; return; }
+        r = a / b;
+      }
+      out.textContent = "Результат: " + r;
+    }
+  </script>
+
+</body>
+</html>
